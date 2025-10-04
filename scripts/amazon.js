@@ -77,6 +77,12 @@ document.querySelectorAll('.js-add-to-cart')
                     quantity: 1
                 });
             }
-            console.log(cart);
+
+            let cartQuantity = 0;
+            cart.forEach((item) => {
+                cartQuantity += 1;
+            });
+
+            document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
         });
     });
