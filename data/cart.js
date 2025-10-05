@@ -49,3 +49,19 @@ export function removeFromCart(productId) {
     cart = newCart;
     saveToStorage();
 }
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+    let matchingItem;
+
+    cart.forEach((item) => {
+        if (productId === item.productId) {
+            matchingItem = item;
+        }
+    });
+
+    console.log(productId);
+    console.log(deliveryOptionId);
+
+    matchingItem.deliveryOptionId = deliveryOptionId;
+    saveToStorage();
+}
