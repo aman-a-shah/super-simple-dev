@@ -1,5 +1,6 @@
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
@@ -117,6 +118,8 @@ export function renderCartSummary() {
                 `.js-cart-item-container-${productId}`
             );
             container.remove();
+
+            renderPaymentSummary();
         });
     });
 
@@ -125,6 +128,8 @@ export function renderCartSummary() {
             const {productId, deliveryOptionId} = element.dataset;
             updateDeliveryOption(productId, deliveryOptionId)
             renderCartSummary();
+
+            renderPaymentSummary();
         });
     });
 }
