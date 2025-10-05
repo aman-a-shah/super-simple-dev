@@ -1,3 +1,5 @@
+// UNIT TESTS
+
 import {formatCurrency} from '../../scripts/utils/money.js';
 
 describe('test suite: formatCurrency', () => { // test suite

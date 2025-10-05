@@ -1,3 +1,5 @@
+// UNIT TESTS
+
 import { addToCart, cart, loadFromStorage } from "../../data/cart.js";
 
 describe('test suite: addToCart', () => {
