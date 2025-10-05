@@ -1,7 +1,7 @@
-import {formatCurrency} from '../scripts/utils/money.js';
+import {formatCurrency} from '../../scripts/utils/money.js';
 
-describe('test suite: formatCurrency', () => {
-    it('converts cents into dollars', () => {
+describe('test suite: formatCurrency', () => { // test suite
+    it('converts cents into dollars', () => { // test case
         expect(formatCurrency(2095)).toEqual('20.95');
     });
 
