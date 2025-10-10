@@ -33,6 +33,27 @@ class Product {
   getPrice() {
     return `$${(this.priceCents / 100).toFixed(2)}`
   }
+
+  extraInfoHTML() {
+    return '';
+  }
+}
+
+class Clothing extends Product { // inheritance
+  sizeChartLink;
+
+  constructor(productDetails) {
+    super(productDetails); // calls parent constructor
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+
+  extraInfoHTML() {
+    return `
+      <a href="${this.sizeChartLink}" target="_blank">
+        Size Chart
+      </a>
+    `;
+  }
 }
 
 export const products = [
@@ -695,5 +716,8 @@ export const products = [
     ]
   }
 ].map((productDetails) => {
+  if (productDetails.type === 'clothing') {
+    return new Clothing(productDetails);
+  }
   return new Product(productDetails);
 });
