@@ -61,8 +61,31 @@ class Clothing extends Product { // inheritance
 // loads products from backend
 export let products = [];
 
+// using fetch which uses promise to get http
+export function loadProductsFetch() {
+  const promise = fetch(
+    'https://supersimplebackend.dev/products'
+  ).then((response) => {
+    return response.json(); // return means promise waits to return this before next step
+  }).then((productsData) => {
+    products = productsData.map((productDetails) => {
+      if (productDetails.type === 'clothing') {
+        return new Clothing(productDetails);
+      }
+      return new Product(productDetails);
+    });
+  });
+
+  return promise;
+}
+
+/*
+loadProductsFetch().then(() => {
+});
+*/
+
 export function loadProducts(fun) {
-  const xhr = new XMLHttpRequest();
+  const xhr = new XMLHttpRequest(); // using callback to get http
 
   xhr.addEventListener('load', () => {
     products = JSON.parse(xhr.response).map((productDetails) => {

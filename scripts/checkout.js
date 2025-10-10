@@ -2,7 +2,27 @@ import {renderCartSummary} from "./checkout/orderSummary.js";
 import {renderPaymentSummary} from "./checkout/paymentSummary.js"
 //import '../data/cart-class.js';
 //import '../data/backend-practice.js';
-import { loadProducts } from "../data/products.js";
+import { loadProducts, loadProductsFetch } from "../data/products.js";
+
+async function loadPage() { // kind of like promise shortcut
+    await loadProductsFetch(); // same as .then
+    
+    const value = await new Promise((resolve) => { // await only inside async function
+        loadCart(() => {
+            // finished loading
+            resolve('random ahh value');
+        });
+    });
+
+    renderCartSummary();
+    renderPaymentSummary();
+
+    return 'value1';
+}
+
+loadPage().then((value) => {
+    
+});
 
 /*
 Promise.all([ // Promise.all loads all promises together instead of one by one
