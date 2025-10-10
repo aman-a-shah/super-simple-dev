@@ -5,14 +5,22 @@ import {renderPaymentSummary} from "./checkout/paymentSummary.js"
 import { loadProducts, loadProductsFetch } from "../data/products.js";
 
 async function loadPage() { // kind of like promise shortcut
-    await loadProductsFetch(); // same as .then
+    try {
+        // throw 'error1'; // manually creates an error to skip code and jump to catch
+
+        await loadProductsFetch(); // same as .then
     
-    const value = await new Promise((resolve) => { // await only inside async function
-        loadCart(() => {
-            // finished loading
-            resolve('random ahh value');
+        const value = await new Promise((resolve, reject) => { // await only inside async function
+            // throw 'error2'
+            loadCart(() => {
+                // finished loading
+                resolve('random ahh value');
+                //reject('error3');
+            });
         });
-    });
+    } catch (error) { // catching potential errors in code in try bracket
+        console.log('error message');
+    }
 
     renderCartSummary();
     renderPaymentSummary();

@@ -74,6 +74,8 @@ export function loadProductsFetch() {
       }
       return new Product(productDetails);
     });
+  }).catch((error) => { // catches errors in promises
+    console.log('some kind of error message');
   });
 
   return promise;
@@ -98,10 +100,13 @@ export function loadProducts(fun) {
     fun();
   });
 
+  xhr.addEventListener('error', (error) => { // error callback and 'error' variable has info about error
+    console.log('some error message');
+  });
+
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
-
 
 // loads products from local file
 /*
