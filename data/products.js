@@ -56,6 +56,8 @@ class Clothing extends Product { // inheritance
   }
 }
 
+// inside a function inside an object, 'this' undefined unless use arrow function
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
