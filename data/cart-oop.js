@@ -1,4 +1,5 @@
 // OBJECT ORIENTED PROGRAMMING
+// created object with function here but better to do with classes
 
 function Cart(localStorageKey) {
     const cart = {
