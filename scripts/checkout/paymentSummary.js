@@ -48,10 +48,26 @@ export function renderPaymentSummary() {
             <div class="payment-summary-money">$${(Math.round(totalCents)/100).toFixed(2)}</div>
         </div>
 
-        <button class="place-order-button button-primary">
+        <button class="place-order-button button-primary
+        js-place-order">
             Place your order
         </button>
     `;
 
     document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
+
+    document.querySelector('.js-place-order')
+        .addEventListener('click', async () => {
+            const response = await fetch('https://supersimplebackend.dev/orders', {
+                method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/json' // data type we are sending
+                }, 
+                body: JSON.stringify({
+                    cart: cart
+                })
+            });
+
+            const order = await response.json(); // this is also a promise
+        });
 }

@@ -23,3 +23,9 @@ xhr.send();
     // JSON
     // HTML
     // IMAGE
+
+// backend requests
+    // GET: get smthg from backend
+    // POST: create smthg 
+    // PUT: update smthg
+    // DELETE: delete smthg
