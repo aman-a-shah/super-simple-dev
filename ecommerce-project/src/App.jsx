@@ -1,9 +1,13 @@
+import {Routes, Route} from 'react-router';
 import { HomePage } from './pages/HomePage.jsx';
 import './App.css'
 
 function App() {
   return (
-    <HomePage />
+    <Routes>
+      <Route path="/" element={<HomePage />}></Route>
+      <Route path="checkout" element={<div>checkout page</div>}></Route>
+    </Routes>
   )
 }
 
