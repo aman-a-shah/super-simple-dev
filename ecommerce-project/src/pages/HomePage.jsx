@@ -2,10 +2,9 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import './HomePage.css'
 import { Header } from '../components/Header';
-import {products} from '../../starting-code/data/products.js';
 
 export function HomePage() {
-    const [setProducts] = useState([]);
+    const [products, setProducts] = useState([]);
 
     useEffect(() => {
         axios.get('http://localhost:3000/api/products')
