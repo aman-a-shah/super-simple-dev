@@ -8,8 +8,8 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:3000'
-      }, 
-      '/images' : {
+      },
+      '/images': {
         target: 'http://localhost:3000'
       }
     }
