@@ -7,5 +7,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './setupTests.js',
+  }, 
+  build: {
+    outDir: '../ecommerce-backend/dist'
   }
 });
