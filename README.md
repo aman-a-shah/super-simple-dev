@@ -99,7 +99,7 @@ React ecommerce tests can be run from the ecommerce frontend folder:
 
 ```bash
 cd ecommerce/ecommerce-project
-npm test
+npx vitest
 ```
 
 If a project does not define a test script, use its `package.json` scripts as the source of truth.
